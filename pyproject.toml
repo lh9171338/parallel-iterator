@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=42"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "parallel-iterator"
+version = "1.0.0"
+description = "A parallel iterator execution library for Python"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "lh9171338", email = "lihao2015@whu.edu.cn"}
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+requires-python = ">=3.6"
+dependencies = [
+    "tqdm",
+    "numpy",
+    "aiomultiprocess",
+]
+
+[project.urls]
+Homepage = "https://github.com/lh9171338/parallel-iterator"
+"Bug Tracker" = "https://github.com/lh9171338/parallel-iterator/issues"
