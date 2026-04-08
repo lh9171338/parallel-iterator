@@ -2,7 +2,7 @@
 
 [English](README.md) | [中文](README_zh.md)
 
-A flexible parallel execution library for Python, providing various executors for concurrent and parallel task processing.
+A Python library for executing iterables in parallel with flexible executors.
 
 ## Installation
 
