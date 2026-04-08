@@ -34,7 +34,7 @@ class Executor:
 Base class for auto-switching executors. Automatically selects an appropriate executor based on the input arguments.
 
 ```python
-from parallel_iterator import AutoExecutor
+from iter_executor import AutoExecutor
 
 class AutoExecutor(Executor):
     def __init__(self, executor_cls, func, **kwargs):
@@ -62,7 +62,7 @@ class AutoExecutor(Executor):
 Execute tasks sequentially in a single process.
 
 ```python
-from parallel_iterator import SequentialExecutor
+from iter_executor import SequentialExecutor
 
 executor = SequentialExecutor(func, desc=None, disable_pbar=False)
 results = executor.run(*args_lists, **kwargs)
@@ -94,7 +94,7 @@ results = executor.run([1, 2, 3], [4, 5, 6], op="+")
 Execute tasks in parallel using multiple processes.
 
 ```python
-from parallel_iterator import ProcessExecutor
+from iter_executor import ProcessExecutor
 
 executor = ProcessExecutor(func, nprocs=cpu_count(), use_pool=True, desc=None, disable_pbar=False)
 results = executor.run(*args_lists, **kwargs)
@@ -126,7 +126,7 @@ results = executor.run([1, 2, 3, 4], [10, 20, 30, 40])
 Process executor that automatically falls back to sequential execution when `nprocs=1`.
 
 ```python
-from parallel_iterator import AutoProcessExecutor
+from iter_executor import AutoProcessExecutor
 
 executor = AutoProcessExecutor(func, nprocs=1, use_pool=True, disable_pbar=False)
 results = executor.run(*args_lists, **kwargs)
@@ -141,7 +141,7 @@ results = executor.run(*args_lists, **kwargs)
 Process executor with bounded resource slots. Useful when tasks require exclusive access to limited resources (e.g., GPU devices, network ports).
 
 ```python
-from parallel_iterator import BoundedProcessExecutor
+from iter_executor import BoundedProcessExecutor
 
 executor = BoundedProcessExecutor(func, nprocs=2, use_pool=True, desc=None, disable_pbar=False)
 results = executor.run(*args_lists, resource_arg=[resource1, resource2], **kwargs)
@@ -173,7 +173,7 @@ results = executor.run([1, 2, 3, 4], gpu_id=[0, 1])
 Bounded process executor that automatically falls back to sequential execution when `nprocs=1`.
 
 ```python
-from parallel_iterator import AutoBoundedProcessExecutor
+from iter_executor import AutoBoundedProcessExecutor
 
 executor = AutoBoundedProcessExecutor(func, nprocs=2, use_pool=True, disable_pbar=False)
 ```
@@ -189,7 +189,7 @@ executor = AutoBoundedProcessExecutor(func, nprocs=2, use_pool=True, disable_pba
 Execute tasks in parallel using a thread pool. Ideal for I/O-bound tasks.
 
 ```python
-from parallel_iterator import ThreadExecutor
+from iter_executor import ThreadExecutor
 
 executor = ThreadExecutor(func, nworkers=2, desc=None, disable_pbar=False)
 results = executor.run(*args_lists, **kwargs)
@@ -221,7 +221,7 @@ results = executor.run(["http://example1.com", "http://example2.com"], timeout=5
 Thread pool executor that automatically falls back to sequential execution when `nworkers=1`.
 
 ```python
-from parallel_iterator import AutoThreadExecutor
+from iter_executor import AutoThreadExecutor
 
 executor = AutoThreadExecutor(func, nworkers=1, disable_pbar=False)
 ```
@@ -237,7 +237,7 @@ executor = AutoThreadExecutor(func, nworkers=1, disable_pbar=False)
 Execute async tasks concurrently in a single process using asyncio.
 
 ```python
-from parallel_iterator import AsyncExecutor
+from iter_executor import AsyncExecutor
 
 executor = AsyncExecutor(async_func, concurrency=0, desc=None, disable_pbar=False)
 results = executor.run(*args_lists, **kwargs)
@@ -269,7 +269,7 @@ results = executor.run(["url1", "url2", "url3"], delay=0.05)
 Execute async tasks across multiple processes using aiomultiprocess.
 
 ```python
-from parallel_iterator import AsyncProcessExecutor
+from iter_executor import AsyncProcessExecutor
 
 executor = AsyncProcessExecutor(async_func, nprocs=cpu_count(), concurrency=16, desc=None, disable_pbar=False)
 results = executor.run(*args_lists, **kwargs)
@@ -290,7 +290,7 @@ results = executor.run(*args_lists, **kwargs)
 Async process executor that automatically falls back to `AsyncExecutor` when `nprocs=1`.
 
 ```python
-from parallel_iterator import AutoAsyncProcessExecutor
+from iter_executor import AutoAsyncProcessExecutor
 
 executor = AutoAsyncProcessExecutor(async_func, nprocs=1, disable_pbar=False)
 ```
@@ -308,7 +308,7 @@ These executors split input data among processes and can work with either single
 Split data and distribute to processes. Each process calls the function once per item.
 
 ```python
-from parallel_iterator import TaskParallelExecutor
+from iter_executor import TaskParallelExecutor
 
 executor = TaskParallelExecutor(func, nprocs=cpu_count(), desc=None, disable_pbar=False)
 results = executor.run(*args_lists, **kwargs)
@@ -337,7 +337,7 @@ results = executor.run([1, 2, 3, 4], [10, 20, 30, 40], factor=2)
 Split data and distribute to processes. Each process calls the function once with a batch of items.
 
 ```python
-from parallel_iterator import BatchParallelExecutor
+from iter_executor import BatchParallelExecutor
 
 executor = BatchParallelExecutor(batch_func, nprocs=cpu_count(), desc=None, disable_pbar=False)
 results = executor.run(*args_lists, **kwargs)
@@ -378,7 +378,7 @@ def process_batch_with_progress(x_list, y_list, _counter=None):
 Task parallel executor that automatically falls back to sequential execution when `nprocs=1`.
 
 ```python
-from parallel_iterator import AutoTaskParallelExecutor
+from iter_executor import AutoTaskParallelExecutor
 
 executor = AutoTaskParallelExecutor(func, nprocs=None, disable_pbar=False)
 ```
@@ -392,7 +392,7 @@ executor = AutoTaskParallelExecutor(func, nprocs=None, disable_pbar=False)
 Batch parallel executor that automatically falls back to sequential execution when `nprocs=1`.
 
 ```python
-from parallel_iterator import AutoBatchParallelExecutor
+from iter_executor import AutoBatchParallelExecutor
 
 executor = AutoBatchParallelExecutor(batch_func, nprocs=None, disable_pbar=False)
 ```

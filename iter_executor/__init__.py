@@ -1,6 +1,6 @@
 # -*- encoding: utf-8 -*-
 """
-parallel-iterator - A flexible parallel execution library for Python
+iter-executor - A flexible parallel execution library for Python
 
 This package provides various executor classes for parallel and concurrent execution
 of functions across multiple processes, threads, or asynchronous contexts.

@@ -33,7 +33,7 @@ class Executor:
 自动选择执行器的基类。根据输入参数自动选择合适的执行器。
 
 ```python
-from parallel_iterator import AutoExecutor
+from iter_executor import AutoExecutor
 
 class AutoExecutor(Executor):
     def __init__(self, executor_cls, func, **kwargs):
@@ -61,7 +61,7 @@ class AutoExecutor(Executor):
 在单进程中顺序执行任务。
 
 ```python
-from parallel_iterator import SequentialExecutor
+from iter_executor import SequentialExecutor
 
 executor = SequentialExecutor(func, desc=None, disable_pbar=False)
 results = executor.run(*args_lists, **kwargs)
@@ -93,7 +93,7 @@ results = executor.run([1, 2, 3], [4, 5, 6], op="+")
 使用多个进程并行执行任务。
 
 ```python
-from parallel_iterator import ProcessExecutor
+from iter_executor import ProcessExecutor
 
 executor = ProcessExecutor(func, nprocs=cpu_count(), use_pool=True, desc=None, disable_pbar=False)
 results = executor.run(*args_lists, **kwargs)
@@ -126,7 +126,7 @@ results = executor.run([1, 2, 3, 4], [10, 20, 30, 40])
 当 `nprocs=1` 时自动回退到顺序执行的进程执行器。
 
 ```python
-from parallel_iterator import AutoProcessExecutor
+from iter_executor import AutoProcessExecutor
 
 executor = AutoProcessExecutor(func, nprocs=cpu_count(), use_pool=True, disable_pbar=False)
 results = executor.run(*args_lists, **kwargs)
@@ -142,7 +142,7 @@ results = executor.run(*args_lists, **kwargs)
 带资源绑定的进程执行器。适用于任务需要独占有限资源（如 GPU 设备、网络端口）的场景。
 
 ```python
-from parallel_iterator import BoundedProcessExecutor
+from iter_executor import BoundedProcessExecutor
 
 executor = BoundedProcessExecutor(func, nprocs=2, use_pool=True, desc=None, disable_pbar=False)
 results = executor.run(*args_lists, resource_arg=[resource1, resource2], **kwargs)
@@ -177,7 +177,7 @@ results = executor.run([1, 2, 3, 4], gpu_id=[0, 1])
 当 `nprocs=1` 时自动回退到顺序执行的资源绑定进程执行器。
 
 ```python
-from parallel_iterator import AutoBoundedProcessExecutor
+from iter_executor import AutoBoundedProcessExecutor
 
 executor = AutoBoundedProcessExecutor(func, nprocs=2, use_pool=True, disable_pbar=False)
 ```
@@ -193,7 +193,7 @@ executor = AutoBoundedProcessExecutor(func, nprocs=2, use_pool=True, disable_pba
 使用线程池并行执行任务。适用于 I/O 密集型任务。
 
 ```python
-from parallel_iterator import ThreadExecutor
+from iter_executor import ThreadExecutor
 
 executor = ThreadExecutor(func, nworkers=2, desc=None, disable_pbar=False)
 results = executor.run(*args_lists, **kwargs)
@@ -225,7 +225,7 @@ results = executor.run(["http://example1.com", "http://example2.com"], timeout=5
 当 `nworkers=1` 时自动回退到顺序执行的线程池执行器。
 
 ```python
-from parallel_iterator import AutoThreadExecutor
+from iter_executor import AutoThreadExecutor
 
 executor = AutoThreadExecutor(func, nworkers=2, disable_pbar=False)
 ```
@@ -241,7 +241,7 @@ executor = AutoThreadExecutor(func, nworkers=2, disable_pbar=False)
 使用 asyncio 在单进程中并发执行异步任务。
 
 ```python
-from parallel_iterator import AsyncExecutor
+from iter_executor import AsyncExecutor
 
 executor = AsyncExecutor(async_func, concurrency=0, desc=None, disable_pbar=False)
 results = executor.run(*args_lists, **kwargs)
@@ -273,7 +273,7 @@ results = executor.run(["url1", "url2", "url3"], delay=0.05)
 使用 aiomultiprocess 跨多进程执行异步任务。
 
 ```python
-from parallel_iterator import AsyncProcessExecutor
+from iter_executor import AsyncProcessExecutor
 
 executor = AsyncProcessExecutor(async_func, nprocs=cpu_count(), concurrency=16, desc=None, disable_pbar=False)
 results = executor.run(*args_lists, **kwargs)
@@ -295,7 +295,7 @@ results = executor.run(*args_lists, **kwargs)
 当 `nprocs=1` 时自动回退到 `AsyncExecutor` 的异步进程执行器。
 
 ```python
-from parallel_iterator import AutoAsyncProcessExecutor
+from iter_executor import AutoAsyncProcessExecutor
 
 executor = AutoAsyncProcessExecutor(async_func, nprocs=cpu_count(), disable_pbar=False)
 ```
@@ -313,7 +313,7 @@ executor = AutoAsyncProcessExecutor(async_func, nprocs=cpu_count(), disable_pbar
 分割数据并分发到各进程，每个进程对每个元素调用一次函数。
 
 ```python
-from parallel_iterator import TaskParallelExecutor
+from iter_executor import TaskParallelExecutor
 
 executor = TaskParallelExecutor(func, nprocs=cpu_count(), pbar_refresh_interval=1.0, desc=None, disable_pbar=False)
 results = executor.run(*args_lists, **kwargs)
@@ -344,7 +344,7 @@ results = executor.run([1, 2, 3, 4], [10, 20, 30, 40], factor=2)
 分割数据并分发到各进程，每个进程对一批数据调用一次函数。
 
 ```python
-from parallel_iterator import BatchParallelExecutor
+from iter_executor import BatchParallelExecutor
 
 executor = BatchParallelExecutor(batch_func, nprocs=cpu_count(), pbar_refresh_interval=1.0, desc=None, disable_pbar=False)
 results = executor.run(*args_lists, **kwargs)
@@ -386,7 +386,7 @@ def process_batch_with_progress(x_list, y_list, _counter=None):
 当 `nprocs=1` 时自动回退到顺序执行的任务并行执行器。
 
 ```python
-from parallel_iterator import AutoTaskParallelExecutor
+from iter_executor import AutoTaskParallelExecutor
 
 executor = AutoTaskParallelExecutor(func, nprocs=cpu_count(), disable_pbar=False)
 ```
@@ -400,7 +400,7 @@ executor = AutoTaskParallelExecutor(func, nprocs=cpu_count(), disable_pbar=False
 当 `nprocs=1` 时自动回退到直接调用原函数的批量并行执行器。
 
 ```python
-from parallel_iterator import AutoBatchParallelExecutor
+from iter_executor import AutoBatchParallelExecutor
 
 executor = AutoBatchParallelExecutor(batch_func, nprocs=cpu_count(), disable_pbar=False)
 ```

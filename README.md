@@ -1,20 +1,20 @@
-# parallel-iterator
+# iter-executor
 
 [English](README.md) | [中文](README_zh.md)
 
-A parallel iterator execution library for Python, providing various executors for concurrent and parallel task processing.
+A flexible parallel execution library for Python, providing various executors for concurrent and parallel task processing.
 
 ## Installation
 
 ```bash
-pip install parallel-iterator
+pip install iter-executor
 ```
 
 Or install from source:
 
 ```bash
-git clone https://github.com/lh9171338/parallel-iterator.git
-cd parallel-iterator
+git clone https://github.com/lh9171338/iter-executor.git
+cd iter-executor
 pip install -e .
 ```
 
@@ -22,7 +22,7 @@ pip install -e .
 
 ```python
 import time
-from parallel_iterator import ProcessExecutor
+from iter_executor import ProcessExecutor
 
 # Define a task function
 def process(a, b, delay=0.1):
@@ -86,7 +86,7 @@ print(results)  # [11, 22, 33, 44, 55]
 ### Using ProcessExecutor
 
 ```python
-from parallel_iterator import ProcessExecutor
+from iter_executor import ProcessExecutor
 
 def compute(x, y, op="+"):
     if op == "+":
@@ -101,7 +101,7 @@ results = executor.run([1, 2, 3], [4, 5, 6], op="+")
 ### Using ThreadExecutor
 
 ```python
-from parallel_iterator import ThreadExecutor
+from iter_executor import ThreadExecutor
 
 def io_task(url, timeout=10):
     # Simulate I/O operation
@@ -115,7 +115,7 @@ results = executor.run(["url1", "url2", "url3"], timeout=5)
 
 ```python
 import asyncio
-from parallel_iterator import AsyncExecutor
+from iter_executor import AsyncExecutor
 
 async def async_task(item, delay=0.1):
     await asyncio.sleep(delay)
@@ -129,7 +129,7 @@ results = executor.run([1, 2, 3, 4, 5], delay=0.1)
 ### Using BatchParallelExecutor
 
 ```python
-from parallel_iterator import BatchParallelExecutor
+from iter_executor import BatchParallelExecutor
 
 def process_batch(items_a, items_b, factor=1):
     return [a + b * factor for a, b in zip(items_a, items_b)]

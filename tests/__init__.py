@@ -1,4 +1,4 @@
 # -*- encoding: utf-8 -*-
 """
-parallel-iterator tests package
+iter-iterator tests package
 """

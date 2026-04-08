@@ -14,7 +14,7 @@ import sys
 import time
 
 sys.path.append("..")
-from parallel_iterator.executor import (
+from iter_executor.executor import (
     SequentialExecutor,
     ProcessExecutor,
     AutoProcessExecutor,
